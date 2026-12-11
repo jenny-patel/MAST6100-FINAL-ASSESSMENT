@@ -1,2 +1,2 @@
 # MAST6100 FINAL ASSESSMENT 
-individual classification project 
+This is my individual classification project
