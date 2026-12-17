@@ -2,7 +2,7 @@
 
 This is my individual classification project
 
-Online shoppers purchasing intention - Classification project by Jenny Patel
+Online shoppers purchasing intention classification project by Jenny Patel
 
 **PROJECT OVERVIEW**
 
@@ -60,6 +60,18 @@ The above classification models are evaluated using following performance measur
 7.  ROC curve and AUC: Measures the ability of a model to distinguish between the two outcome classes across different classification thresholds.
 
 **PACKAGES USED**
+
+1.  rlang
+2.  dplyr
+3.  ggplot2
+4.  tidyverse
+5.  caret
+6.  randomForest
+7.  MASS
+8.  pROC
+9.  car
+10. nnet
+11. tidyr
 
 **REPOSITORY STRUCTURE**
 
