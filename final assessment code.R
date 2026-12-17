@@ -103,7 +103,7 @@ print(glm_vif)
 glm_probabilty<-predict(glm_model,newdata=test_data,type="response")
 #convert probabilities into predicted class
 glm_prediction<-ifelse(glm_probabilty>=0.5,"TRUE","FALSE")
-glm_prediction<-factor(glm_prediction,levels=c("FLASE","TRUE"))
+glm_prediction<-factor(glm_prediction,levels=c("FALSE","TRUE"))
 actual_revenue<-factor(test_data$Revenue,levels=c("FALSE","TRUE"))
 #confusion matrix 
 glm_cm<-caret::confusionMatrix(data=glm_prediction,reference=actual_revenue,positive="TRUE")
@@ -160,7 +160,7 @@ print(lda_model)
 #lda predictions
 lda_predictions<-predict(lda_model,newdata=lda_test_scaled)
 #predicted classes
-lda_predictions<-factor(lda_predictions$class,levels=c("FALSE","TRUE"))
+lda_class<-factor(lda_predictions$class,levels=c("FALSE","TRUE"))
 #predicted purchase probabilities 
 lda_prob<-lda_predictions$posterior[,"TRUE"]
 head(lda_class)
@@ -266,7 +266,7 @@ evaluate_model<-function(prediction, probability, actual) {
 }
 #evaluate each model 
 glm_results<-evaluate_model(glm_prediction,glm_probabilty,actual)
-lda_reslts<-evaluate_model(lda_predictions,lda_prob,actual)
+lda_reslts<-evaluate_model(lda_class,lda_prob,actual)
 rf_results<-evaluate_model(rf_prediction,rf_probability,actual)
 deep_results<-evaluate_model(deep_prediction,deep_probability,actual)
 #combine all 4 models 
